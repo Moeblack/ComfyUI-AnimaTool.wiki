@@ -75,8 +75,7 @@ worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, s
 
 ```json
 {
-  "width": 1024,
-  "height": 1024,
+  "aspect_ratio": "3:4",
   "quality_meta_year_safe": "masterpiece, best quality, newest, year 2024, safe",
   "count": "1girl",
   "character": "",
@@ -95,7 +94,8 @@ worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, s
 
 | 字段 | 说明 |
 |------|------|
-| `width` / `height` | 分辨率，**必须是 16 的倍数** |
+| `aspect_ratio` | 长宽比，推荐使用（系统自动计算 16 倍数分辨率） |
+| `width` / `height` | 可选，手动指定时必须是 16 的倍数 |
 | `quality_meta_year_safe` | 质量/安全标签 |
 | `count` | 人数（`1girl`, `2girls`, `1boy`, `no humans`） |
 | `character` | 角色名 |
@@ -130,7 +130,7 @@ worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, s
 
 输出 JSON：
 ```json
-{"width":1024,"height":1024,"quality_meta_year_safe":"","count":"","character":"","series":"","appearance":"","artist":"","style":"","tags":"","nltags":"","environment":"","neg":""}
+{"aspect_ratio":"3:4","quality_meta_year_safe":"","count":"","character":"","series":"","appearance":"","artist":"","style":"","tags":"","nltags":"","environment":"","neg":""}
 ```
 
 ---
@@ -142,8 +142,16 @@ worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, s
 在系统提示词末尾添加：
 
 ```
-当使用 mcp__animatool__generate_anima_image 时：
-- 优先使用 width 和 height 参数，确保是 16 的倍数
-- 如果使用 aspect_ratio，系统会自动计算合适的分辨率
-- 避免 9:16、21:9、1:2 等比例（系统已修复自动对齐）
+当使用 generate_anima_image 工具时：
+- 推荐使用 aspect_ratio 参数（如 "3:4", "16:9", "1:1"），系统会自动计算正确分辨率
+- 如果需要精确控制，可以用 width/height（必须是 16 的倍数）
+- 常用比例：竖屏 3:4 / 2:3 / 9:16，横屏 4:3 / 16:9，方形 1:1
+```
+
+### 支持的长宽比
+
+```
+横屏: 21:9, 2:1, 16:9, 16:10, 5:3, 3:2, 4:3
+方形: 1:1
+竖屏: 3:4, 2:3, 3:5, 10:16, 9:16, 1:2, 9:21
 ```
