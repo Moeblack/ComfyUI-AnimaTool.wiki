@@ -25,7 +25,7 @@
 | `character` | 角色名 | `hatsune miku`, `serena (pokemon)` |
 | `series` | 作品名 | `vocaloid`, `pokemon` |
 | `artist` | 画师（必须带 @） | `@fkey, @jima` |
-| `style` | 画风 | `anime illustration`, `watercolor` |
+| `style` | 画风（默认留空，只有需要锁定品类时才填） | `splash art`, `watercolor`, `pixel art` |
 | `appearance` | 外观 | `long hair, blue eyes, twintails` |
 | `tags` | 核心标签 | `upper body, smile, white dress` |
 | `environment` | 环境/光影 | `sunset, backlight, outdoor` |
@@ -42,7 +42,7 @@ masterpiece, best quality, highres, newest, year 2024
 ### 负面（基础模板）
 
 ```
-worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, bad anatomy, bad hands, bad feet, missing fingers, extra fingers, text, watermark, logo
+worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, bad anatomy, bad hands, bad feet, missing fingers, extra fingers, text, watermark, logo, signature, username, artist name, copyright name
 ```
 
 ## 安全标签
@@ -74,6 +74,10 @@ worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, b
 - 可以组合多个画师：`@fkey, @jima`
 - 画师名必须带 `@` 前缀
 - 不常见的画师可能效果不稳定
+- 画师名能用时，`style` 字段留空
+- `style` 只在需要锁"品类/媒介"时才写（如 `league of legends splash art` / `watercolor` / `pixel art`）
+- 不要同时写互斥的风格词（比如 `storybook illustration` 和 `splash art` 不能同时出现）
+- `tags`/`environment` 里也不要塞会改变整体风格的词（如 `chibi` / `lineart` / `flat shading`），除非你就是要那个效果
 
 ## 分辨率与长宽比
 
