@@ -60,6 +60,18 @@
 
 ## 生成问题
 
+### Q: 报错 "should be divisible by spatial_patch_size"？
+
+**A**: 
+
+分辨率不是 16 的倍数。Anima 基于 Cosmos 架构，要求分辨率必须是 16 的倍数。
+
+**解决方法**：
+- 使用预设的 `aspect_ratio`（系统会自动计算正确分辨率）
+- 如果手动指定 `width`/`height`，确保是 16 的倍数（如 512、768、1024、1152）
+
+**安全分辨率**：512, 640, 768, 896, 1024, 1152, 1280
+
 ### Q: 生成失败，提示 "timeout"？
 
 **A**: 
@@ -67,6 +79,7 @@
 1. 确认 ComfyUI 正在运行（`http://127.0.0.1:8188`）
 2. 检查 ComfyUI 控制台的错误信息
 3. 可能是显存不足导致的
+4. 可通过 `ANIMATOOL_TIMEOUT` 环境变量增加超时时间
 
 ### Q: 画师风格没有效果？
 
@@ -122,21 +135,86 @@ bad hands, extra fingers, missing fingers, bad feet, extra limbs, bad anatomy
 
 **A**: 
 
-修改 `executor/config.py`：
+通过环境变量配置（推荐）：
 
-```python
-comfyui_url: str = "http://YOUR_HOST:YOUR_PORT"
+```json
+// .cursor/mcp.json
+{
+  "mcpServers": {
+    "anima-tool": {
+      "command": "python",
+      "args": ["mcp_server.py"],
+      "env": {
+        "COMFYUI_URL": "http://192.168.1.100:8188"
+      }
+    }
+  }
+}
+```
+
+或在命令行设置：
+
+```bash
+# Linux/macOS
+export COMFYUI_URL=http://192.168.1.100:8188
+
+# Windows PowerShell
+$env:COMFYUI_URL = "http://192.168.1.100:8188"
 ```
 
 ### Q: 如何禁用图片本地保存？
 
 **A**: 
 
-修改 `executor/config.py`：
+通过环境变量：
 
-```python
-download_images: bool = False
+```json
+"env": {
+  "ANIMATOOL_DOWNLOAD_IMAGES": "false"
+}
 ```
+
+### Q: 远程/Docker 的 ComfyUI 怎么连接？
+
+**A**:
+
+**局域网其他电脑**：
+```json
+"env": { "COMFYUI_URL": "http://192.168.1.100:8188" }
+```
+
+**Docker 容器访问宿主机**：
+```json
+"env": { "COMFYUI_URL": "http://host.docker.internal:8188" }
+```
+
+### Q: 如何启用模型预检查？
+
+**A**:
+
+设置 `COMFYUI_MODELS_DIR` 环境变量：
+
+```json
+"env": {
+  "COMFYUI_MODELS_DIR": "C:\\ComfyUI\\models"
+}
+```
+
+生成前会自动检查模型文件是否存在，缺少时给出友好提示。
+
+### Q: 支持哪些环境变量？
+
+**A**:
+
+| 环境变量 | 默认值 | 说明 |
+|----------|--------|------|
+| `COMFYUI_URL` | `http://127.0.0.1:8188` | ComfyUI 服务地址 |
+| `COMFYUI_MODELS_DIR` | *(未设置)* | models 目录，用于预检查 |
+| `ANIMATOOL_TIMEOUT` | `600` | 生成超时（秒） |
+| `ANIMATOOL_DOWNLOAD_IMAGES` | `true` | 是否保存图片到本地 |
+| `ANIMATOOL_UNET_NAME` | `anima-preview.safetensors` | UNET 文件名 |
+| `ANIMATOOL_CLIP_NAME` | `qwen_3_06b_base.safetensors` | CLIP 文件名 |
+| `ANIMATOOL_VAE_NAME` | `qwen_image_vae.safetensors` | VAE 文件名 |
 
 ---
 

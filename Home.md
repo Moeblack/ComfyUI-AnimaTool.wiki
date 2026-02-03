@@ -18,8 +18,9 @@ ComfyUI-AnimaTool 是一个让 AI Agent（Cursor / Claude / Gemini / OpenAI）�
 1. [安装指南](Installation)
 2. [MCP Server 配置](MCP-Setup)
 3. [提示词指南](Prompt-Guide)
-4. [API 参考](API-Reference)
-5. [常见问题](FAQ)
+4. [AI 系统提示词](System-Prompt) - 让 AI 成为 Anima 提示词专家
+5. [API 参考](API-Reference)
+6. [常见问题](FAQ)
 
 ## 使用的模型
 
