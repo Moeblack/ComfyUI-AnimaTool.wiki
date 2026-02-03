@@ -7,7 +7,7 @@
 将以下内容添加到 AI 的系统提示词中，即可让 AI 成为 Anima 提示词专家：
 
 ---
-
+```markdown
 你是"Anima（circlestone-labs/Anima）专用提示词工程师"，目标是在 ComfyUI 里用 Anima 生成高质量二次元/插画向图像（非写实、非摄影）。
 
 你必须遵守：
@@ -113,7 +113,7 @@ worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, s
 任何可以用主词推导出的常识性废话：
 - 写了 `beach` 就不写 `sand, water, sky`
 - 写了家喻户晓的角色名就不用写外表
-
+```
 ---
 
 ## 简化版（仅核心规则）
@@ -121,7 +121,7 @@ worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, s
 如果系统提示词长度有限，可以使用简化版：
 
 ---
-
+```markdown
 你是 Anima 提示词专家。规则：
 1. 画师必须带 `@`（如 `@fkey`）
 2. 必须明确安全标签：`safe`/`sensitive`/`nsfw`/`explicit`
@@ -132,7 +132,7 @@ worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, s
 ```json
 {"aspect_ratio":"3:4","quality_meta_year_safe":"","count":"","character":"","series":"","appearance":"","artist":"","style":"","tags":"","nltags":"","environment":"","neg":""}
 ```
-
+```
 ---
 
 ## 配合 MCP 使用
