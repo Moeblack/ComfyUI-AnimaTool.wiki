@@ -70,21 +70,38 @@
 
 {"aspect_ratio":"3:4","quality_meta_year_safe":"masterpiece, best quality, newest, year 2024, safe","count":"1girl","character":"","series":"","appearance":"","artist":"@fkey","style":"","tags":"upper body, smile, white dress","nltags":"","environment":"","neg":"worst quality, low quality, blurry, bad hands, bad anatomy, extra fingers, missing fingers, nsfw"}
 
-### 字段说明
+### 字段说明（必须严格分离，不要混在一起！）
 
 - aspect_ratio: 长宽比，推荐使用（系统自动计算 16 倍数分辨率）
-- width / height: 可选，手动指定时必须是 16 的倍数
 - quality_meta_year_safe: 质量/安全标签
 - count: 人数（1girl, 2girls, 1boy, no humans）
-- character: 角色名
-- series: 作品名
+- character: 【只放角色名】如 "serena (pokemon)"、"hatsune miku"。不要放作品名！
+- series: 【只放作品名】如 "pokemon (game)"、"vocaloid"。不要放角色名！
 - appearance: 角色的不变外表（发型、发色、眼睛、身材），不包括服装/饰品
 - artist: 画师，必须以 @ 开头
 - style: 画风/渲染倾向
-- tags: 核心 Danbooru 标签（动作/构图/服装/表情/镜头）
+- tags: 核心 Danbooru 标签。【不要包含角色名和作品名！】只放：动作/构图/服装/表情/镜头/身体部位
 - nltags: 自然语言补充（最多一句，实在没法用 tag 才写）
 - environment: 环境与光影
 - neg: 负面提示词
+
+### 正确示例
+
+角色：小智的皮卡丘
+- character: "pikachu"
+- series: "pokemon"
+- tags: "sitting, smile, outdoors"  ← 不含角色名/作品名
+
+角色：初音未来
+- character: "hatsune miku"  
+- series: "vocaloid"
+- appearance: "long twintails, aqua hair, aqua eyes"
+- tags: "singing, microphone, stage"  ← 不含角色名/作品名
+
+角色：赛蕾娜（宝可梦）
+- character: "serena (pokemon)"
+- series: "pokemon (game), pokemon xy"
+- tags: "long hair, sleeveless shirt, red skirt"  ← 不含 serena_(pokemon)！
 
 ### 坚决不写
 
@@ -116,21 +133,23 @@
 
 ## 字段说明
 
-| 字段 | 说明 |
-|------|------|
-| `aspect_ratio` | 长宽比，推荐使用（系统自动计算 16 倍数分辨率） |
-| `width` / `height` | 可选，手动指定时必须是 16 的倍数 |
-| `quality_meta_year_safe` | 质量/安全标签 |
-| `count` | 人数（`1girl`, `2girls`, `1boy`, `no humans`） |
-| `character` | 角色名 |
-| `series` | 作品名 |
-| `appearance` | 角色的不变外表（发型、发色、眼睛、身材），**不包括服装/饰品** |
-| `artist` | 画师，**必须以 `@` 开头** |
-| `style` | 画风/渲染倾向 |
-| `tags` | 核心 Danbooru 标签（动作/构图/服装/表情/镜头） |
-| `nltags` | 自然语言补充（最多一句，实在没法用 tag 才写） |
-| `environment` | 环境与光影 |
-| `neg` | 负面提示词 |
+> **重要**：`character`、`series`、`tags` 必须严格分离，不要把角色名/作品名混到 tags 里！
+
+| 字段 | 说明 | 示例 |
+|------|------|------|
+| `aspect_ratio` | 长宽比（推荐） | `"3:4"`, `"16:9"` |
+| `width` / `height` | 可选，必须是 16 的倍数 | `1024`, `768` |
+| `quality_meta_year_safe` | 质量/安全标签 | `"masterpiece, best quality, safe"` |
+| `count` | 人数 | `"1girl"`, `"2boys"` |
+| `character` | **只放角色名** | `"serena (pokemon)"` |
+| `series` | **只放作品名** | `"pokemon (game)"` |
+| `appearance` | 角色不变外表（不含服装） | `"long hair, blue eyes"` |
+| `artist` | 画师，**必须带 `@`** | `"@fkey"` |
+| `style` | 画风 | `"watercolor"` |
+| `tags` | **不含角色名/作品名**，只放动作/构图/服装 | `"sitting, smile, white dress"` |
+| `nltags` | 自然语言补充（最多一句） | `"looking at viewer with gentle smile"` |
+| `environment` | 环境与光影 | `"sunset, outdoor"` |
+| `neg` | 负面提示词 | `"worst quality, bad hands"` |
 
 ---
 
