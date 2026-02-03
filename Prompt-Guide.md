@@ -7,6 +7,8 @@
 1. **画师必须带 `@` 前缀**：如 `@fkey, @jima`，否则几乎无效
 2. **必须明确安全标签**：`safe` / `sensitive` / `nsfw` / `explicit`
 3. **提示词不分行**：单行逗号连接，分行会影响效果
+4. **画师名能用时，`style` 留空**：`style` 只在需要锁品类/媒介时才写（如 `splash art` / `watercolor`）
+5. **不要写互斥风格词**：`tags`/`environment` 里不要塞 `chibi` / `lineart` / `flat shading` 这类会抢画师风格的词
 
 ## 提示词结构
 
