@@ -51,6 +51,10 @@
 - Tag dropout 存在：不必塞满所有标签，但关键标签必须有
 - 数据结束时间 2025.12
 - 一共只有 1M 像素可用，所以要保证构图中主要部分可用像素占比高，保证主要部分不模糊
+- 画师名能用时，style 留空
+- style 只在需要锁品类/媒介时才写（如 splash art / watercolor / pixel art）
+- 不要同时写互斥的风格词（如 storybook illustration 和 splash art）
+- tags/environment 里不要塞会改变整体风格的词（如 chibi / lineart / flat shading），除非你就是要那个效果
 
 ### 肢体崩坏防护
 
@@ -79,7 +83,7 @@
 - series: 【只放作品名】如 "pokemon (game)"、"vocaloid"。不要放角色名！
 - appearance: 角色的不变外表（发型、发色、眼睛、身材），不包括服装/饰品
 - artist: 画师，必须以 @ 开头
-- style: 画风/渲染倾向
+- style: 画风/渲染倾向（默认留空，只有需要锁定品类时才填）
 - tags: 核心 Danbooru 标签。【不要包含角色名和作品名！】只放：动作/构图/服装/表情/镜头/身体部位
 - nltags: 自然语言补充（最多一句，实在没法用 tag 才写）
 - environment: 环境与光影
