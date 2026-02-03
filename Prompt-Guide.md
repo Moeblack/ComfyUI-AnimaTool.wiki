@@ -15,8 +15,10 @@
 推荐的标签顺序：
 
 ```
-质量 → 人数 → 角色 → 作品 → 画师 → 风格 → 外观 → 标签 → 环境
+质量 → 人数 → 角色 → 作品 → 画师 → 风格 → 外观 → 标签 → 环境 → 自然语言
 ```
+
+> **说明**：`nltags`（自然语言）放在最后，因为它是"实在没法用 tag 才写"的兜底描述。
 
 ### 字段说明
 
@@ -29,8 +31,9 @@
 | `artist` | 画师（必须带 @） | `@fkey, @jima` |
 | `style` | 画风（默认留空，只有需要锁定品类时才填） | `splash art`, `watercolor`, `pixel art` |
 | `appearance` | 外观 | `long hair, blue eyes, twintails` |
-| `tags` | 核心标签 | `upper body, smile, white dress` |
+| `tags` | 核心标签（动作/构图/服装） | `upper body, smile, white dress` |
 | `environment` | 环境/光影 | `sunset, backlight, outdoor` |
+| `nltags` | 自然语言补充（最多一句，实在没法用 tag 才写） | `looking at viewer with gentle smile` |
 | `neg` | 负面提示词 | `worst quality, low quality, blurry` |
 
 ## 质量标签
