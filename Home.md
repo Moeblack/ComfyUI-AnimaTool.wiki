@@ -1,6 +1,10 @@
 # ComfyUI-AnimaTool Wiki
 
-欢迎来到 ComfyUI-AnimaTool 的 Wiki！
+![Demo](hero.webp)
+
+**让 AI Agent 直接生成二次元图片，原生显示在聊天窗口。**
+
+---
 
 ## 简介
 
